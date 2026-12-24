@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Download signed PDF, Word, PNG and text examples. Change one byte and see how to check the file and its signing domain with SDPP.">
+  <title>Very Simple Provenance | Signed file examples</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./compare.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to examples and demo</a>
+  <header class="wrap masthead">
+    <a class="brand" href="./">
+      <svg width="32" height="36" viewBox="0 0 32 36" fill="none" aria-hidden="true">
+        <path d="M2 2h17l9 9v23H2Z" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M19 2v10h9" stroke="currentColor" stroke-width="2.5"/>
+        <path d="m8 21 5 5 10-11" stroke="#ad4224" stroke-width="3"/>
+      </svg>
+      Very Simple Provenance
+    </a>
+    <nav aria-label="Main">
+      <a href="#examples">Examples</a>
+      <a href="#verify">How to verify</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="title">
+      <div>
+        <p class="label">A hands-on guide to SDPP</p>
+        <h1 id="title">Who signed<br><em>this file?</em></h1>
+        <p class="intro">A link tells you where you found a file. A signature lets you check which domain signed it and whether a single byte has changed.</p>
+        <a class="button" href="#examples">Get the signed files <span aria-hidden="true">&darr;</span></a>
+      </div>
+      <section class="experiment" aria-labelledby="experiment-title">
+        <div class="bar">
+          <h2 id="experiment-title">The one-byte test</h2>
+          <code>dispatch.txt</code>
+        </div>
+        <div class="sheet">
+          <pre id="preview">Simple Domain Provenance Protocol
+
+This is the public demonstration file. Change one byte and its detached signature no longer matches.</pre>
+          <div id="comparison" hidden>
+            <div class="fingerprint">
+              <span class="label">SHA-512</span>
+              <code id="digest"></code>
+            </div>
+            <p id="result" role="status"></p>
+            <div class="actions">
+              <button type="button" id="toggle">Change one byte</button>
+              <a id="save-edit" download="dispatch-edited.txt" hidden>Save edited copy</a>
+            </div>
+          </div>
+          <p id="manual">Change the final period to an exclamation mark in a copy of the text. Then <a href="#verify">check it against the original signature</a>.</p>
+        </div>
+        <p class="note">This compares the text with the hash in <a href="./examples/dispatch.txt.sdpp" download>dispatch.txt.sdpp</a>. To authenticate the signature and domain, use the <a href="#verify">full verifier</a>.</p>
+      </section>
+    </section>
+    <section class="wrap downloads" id="examples" aria-labelledby="examples-title">
+      <h2 id="examples-title">Signed examples</h2>
+      <p>All four files were signed by <strong>sdpp.net</strong> and copied here unchanged. The signing domain stays the same wherever you get the file.</p>
+      <ul class="files">
+        <li>
+          <span class="format">PDF</span>
+          <div><h3>One-page document</h3><p>Embedded signature &middot; 55 KiB</p></div>
+          <a href="./examples/sample.pdf" download>Download PDF <span aria-hidden="true">&darr;</span></a>
+        </li>
+        <li>
+          <span class="format">DOCX</span>
+          <div><h3>Word document</h3><p>Embedded signature &middot; 31 KiB</p></div>
+          <a href="./examples/sample.docx" download>Download DOCX <span aria-hidden="true">&darr;</span></a>
+        </li>
+        <li>
+          <span class="format">PNG</span>
+          <div><h3>Sample image</h3><p>Embedded signature &middot; 53 KiB</p></div>
+          <a href="./examples/sample.png" download>Download PNG <span aria-hidden="true">&darr;</span></a>
+        </li>
+        <li>
+          <span class="format">TXT</span>
+          <div><h3>Text from the one-byte test</h3><p>Detached signature &middot; Download both files</p></div>
+          <div class="actions">
+            <a id="original" href="./examples/dispatch.txt" download>TXT <span aria-hidden="true">&darr;</span></a>
+            <a id="signature" href="./examples/dispatch.txt.sdpp" download>Signature (.sdpp) <span aria-hidden="true">&darr;</span></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section id="verify" aria-labelledby="verify-title">
+      <div class="wrap guide">
+        <div>
+          <h2 id="verify-title">Check your copy</h2>
+          <a class="button" href="https://sdpp.net/verify-file.html#files" target="_blank" rel="noopener noreferrer">Open SDPP verifier <span aria-hidden="true">&nearr;</span></a>
+        </div>
+        <div>
+          <ol>
+            <li>Drop in the PDF, DOCX or PNG without resaving it. Some apps change file metadata. For text, choose <code>dispatch.txt</code> under <strong>Content file</strong> and its <code>.sdpp</code> file under <strong>Detached signature</strong>.</li>
+            <li>Choose <strong>Verify selected file</strong>. The file stays in your browser. The verifier checks the signing key through DNS.</li>
+            <li>Look for <strong>sdpp.net</strong> and <strong>Verified (DNSSEC)</strong>. Try the edited text with the original signature instead: the result should be <strong>Invalid</strong>.</li>
+          </ol>
+          <details>
+            <summary>Use the command line</summary>
+            <p>With the <a href="https://sdpp.net/downloads.html#cli">SDPP CLI</a>, run this in your downloads folder:</p>
+            <pre>sdpp verify sample.pdf --expected-domain sdpp.net</pre>
+            <p>The signing key is <code>pq1</code> (ML-DSA-87). Each sample includes an RFC 3161 timestamp.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://sdpp.net/">Simple Domain Provenance Protocol</a>
+    <a href="https://github.com/jlavista/verysimpleprovenance.org">Source on GitHub <span aria-hidden="true">&nearr;</span></a>
+  </footer>
+</body>
+</html>
