@@ -72,7 +72,7 @@
           <tbody>
             <tr><th scope="row">DNS</th><td>Ordinary DNS, no DNSSEC</td><td>DNSSEC</td></tr>
             <tr><th scope="row">How the key is checked</th><td>Three independent DNS resolvers must return the same key record. An archive keeps a dated copy of it.</td><td>DNSSEC signatures link the key record to the DNS root.</td></tr>
-            <tr><th scope="row">Expected result</th><td><strong>Verified (DNS, 3 resolvers)</strong>. Once the archived copy is 30 days old (from 23 January 2027): <strong>Verified (DNS + public record)</strong>.</td><td><strong>Verified (DNSSEC)</strong></td></tr>
+            <tr><th scope="row">Expected result</th><td><strong>Verified (DNS, 3 resolvers)</strong>. From 23 January 2027, when the archived copy is 30 days old, the SDPP app and command line show <strong>Verified (DNS + public record)</strong>. The browser verifier links to the archived copy but cannot compare its bytes.</td><td><strong>Verified (DNSSEC)</strong></td></tr>
             <tr><th scope="row">Try it</th><td><a href="#files">The four files above</a></td><td><a href="https://sdpp.net/examples/dispatch.txt" download>dispatch.txt</a> and <a href="https://sdpp.net/examples/dispatch.txt.sdpp" download>its signature</a></td></tr>
           </tbody>
         </table>
