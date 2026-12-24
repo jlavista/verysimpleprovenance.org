@@ -1,0 +1,8 @@
+Very Simple Provenance
+
+This text file is signed by verysimpleprovenance.org with its SDPP key (selector key1).
+The domain uses DNS without DNSSEC. Verifiers check the key record with three
+independent DNS resolvers and an archived copy of the record.
+Verify it at https://sdpp.net/verify-file.html
+
+The signature is in example.txt.sdpp, next to this file.

@@ -3,15 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Download signed PDF, Word, PNG and text examples. Change one byte and see how to check the file and its signing domain with SDPP.">
-  <title>Very Simple Provenance | Signed file examples</title>
+  <meta name="description" content="Four files signed by verysimpleprovenance.org with SDPP over ordinary DNS, without DNSSEC. Verify them and compare with sdpp.net, which uses DNSSEC.">
+  <title>Very Simple Provenance | SDPP example without DNSSEC</title>
   <link rel="stylesheet" href="./style.css">
-  <script src="./compare.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to examples and demo</a>
+  <a class="skip" href="#main">Skip to the signed files</a>
   <header class="wrap masthead">
     <a class="brand" href="./">
       <svg width="32" height="36" viewBox="0 0 32 36" fill="none" aria-hidden="true">
@@ -22,92 +21,95 @@
       Very Simple Provenance
     </a>
     <nav aria-label="Main">
-      <a href="#examples">Examples</a>
+      <a href="#files">Signed files</a>
+      <a href="#compare">DNS vs DNSSEC</a>
       <a href="#verify">How to verify</a>
     </nav>
   </header>
   <main id="main">
     <section class="wrap hero" aria-labelledby="title">
-      <div>
-        <p class="label">A hands-on guide to SDPP</p>
-        <h1 id="title">Who signed<br><em>this file?</em></h1>
-        <p class="intro">A link tells you where you found a file. A signature lets you check which domain signed it and whether a single byte has changed.</p>
-        <a class="button" href="#examples">Get the signed files <span aria-hidden="true">&darr;</span></a>
-      </div>
-      <section class="experiment" aria-labelledby="experiment-title">
-        <div class="bar">
-          <h2 id="experiment-title">The one-byte test</h2>
-          <code>dispatch.txt</code>
-        </div>
-        <div class="sheet">
-          <pre id="preview">Simple Domain Provenance Protocol
-
-This is the public demonstration file. Change one byte and its detached signature no longer matches.</pre>
-          <div id="comparison" hidden>
-            <div class="fingerprint">
-              <span class="label">SHA-512</span>
-              <code id="digest"></code>
-            </div>
-            <p id="result" role="status"></p>
-            <div class="actions">
-              <button type="button" id="toggle">Change one byte</button>
-              <a id="save-edit" download="dispatch-edited.txt" hidden>Save edited copy</a>
-            </div>
-          </div>
-          <p id="manual">Change the final period to an exclamation mark in a copy of the text. Then <a href="#verify">check it against the original signature</a>.</p>
-        </div>
-        <p class="note">This compares the text with the hash in <a href="./examples/dispatch.txt.sdpp" download>dispatch.txt.sdpp</a>. To authenticate the signature and domain, use the <a href="#verify">full verifier</a>.</p>
-      </section>
+      <p class="label">SDPP example &middot; DNS without DNSSEC</p>
+      <h1 id="title">Signed by <em>verysimple<wbr>provenance.org</em></h1>
+      <p class="intro">This domain signs the four files below with its own key, <code>key1</code>. It uses ordinary DNS, without DNSSEC. <a href="https://sdpp.net/">sdpp.net</a> uses DNSSEC. Verify a file from each and compare the results.</p>
     </section>
-    <section class="wrap downloads" id="examples" aria-labelledby="examples-title">
-      <h2 id="examples-title">Signed examples</h2>
-      <p>All four files were signed by <strong>sdpp.net</strong> and copied here unchanged. The signing domain stays the same wherever you get the file.</p>
+
+    <section class="wrap downloads" id="files" aria-labelledby="files-title">
+      <h2 id="files-title">Signed files</h2>
       <ul class="files">
         <li>
           <span class="format">PDF</span>
-          <div><h3>One-page document</h3><p>Embedded signature &middot; 55 KiB</p></div>
-          <a href="./examples/sample.pdf" download>Download PDF <span aria-hidden="true">&darr;</span></a>
+          <div><h3>One-page document</h3><p>Signature inside the file &middot; 19 KiB</p></div>
+          <a href="./examples/example.pdf" download>Download PDF <span aria-hidden="true">&darr;</span></a>
         </li>
         <li>
           <span class="format">DOCX</span>
-          <div><h3>Word document</h3><p>Embedded signature &middot; 31 KiB</p></div>
-          <a href="./examples/sample.docx" download>Download DOCX <span aria-hidden="true">&darr;</span></a>
+          <div><h3>Word document</h3><p>Signature inside the file &middot; 53 KiB</p></div>
+          <a href="./examples/example.docx" download>Download DOCX <span aria-hidden="true">&darr;</span></a>
         </li>
         <li>
           <span class="format">PNG</span>
-          <div><h3>Sample image</h3><p>Embedded signature &middot; 53 KiB</p></div>
-          <a href="./examples/sample.png" download>Download PNG <span aria-hidden="true">&darr;</span></a>
+          <div><h3>Image</h3><p>Signature inside the file &middot; 55 KiB</p></div>
+          <a href="./examples/example.png" download>Download PNG <span aria-hidden="true">&darr;</span></a>
         </li>
         <li>
           <span class="format">TXT</span>
-          <div><h3>Text from the one-byte test</h3><p>Detached signature &middot; Download both files</p></div>
+          <div><h3>Text file</h3><p>Separate signature file &middot; download both</p></div>
           <div class="actions">
-            <a id="original" href="./examples/dispatch.txt" download>TXT <span aria-hidden="true">&darr;</span></a>
-            <a id="signature" href="./examples/dispatch.txt.sdpp" download>Signature (.sdpp) <span aria-hidden="true">&darr;</span></a>
+            <a href="./examples/example.txt" download>TXT <span aria-hidden="true">&darr;</span></a>
+            <a href="./examples/example.txt.sdpp" download>Signature (.sdpp) <span aria-hidden="true">&darr;</span></a>
           </div>
         </li>
       </ul>
     </section>
+
+    <section class="wrap compare" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">DNS vs DNSSEC</h2>
+      <div class="table">
+        <table>
+          <thead>
+            <tr><th scope="col"><span class="sr">Compare</span></th><th scope="col">verysimple<wbr>provenance.org</th><th scope="col">sdpp.net</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">DNS</th><td>Ordinary DNS, no DNSSEC</td><td>DNSSEC</td></tr>
+            <tr><th scope="row">How the key is checked</th><td>Three independent DNS resolvers must return the same key record. An archive keeps a dated copy of it.</td><td>DNSSEC signatures link the key record to the DNS root.</td></tr>
+            <tr><th scope="row">Expected result</th><td><strong>Verified (DNS, 3 resolvers)</strong>. Once the archived copy is 30 days old (from 23 January 2027): <strong>Verified (DNS + public record)</strong>.</td><td><strong>Verified (DNSSEC)</strong></td></tr>
+            <tr><th scope="row">Try it</th><td><a href="#files">The four files above</a></td><td><a href="https://sdpp.net/examples/dispatch.txt" download>dispatch.txt</a> and <a href="https://sdpp.net/examples/dispatch.txt.sdpp" download>its signature</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="more"><a href="https://sdpp.net/dns-vs-dnssec.html">Read how SDPP works with and without DNSSEC</a></p>
+    </section>
+
     <section id="verify" aria-labelledby="verify-title">
       <div class="wrap guide">
         <div>
-          <h2 id="verify-title">Check your copy</h2>
+          <h2 id="verify-title">Check a file</h2>
           <a class="button" href="https://sdpp.net/verify-file.html#files" target="_blank" rel="noopener noreferrer">Open SDPP verifier <span aria-hidden="true">&nearr;</span></a>
         </div>
         <div>
           <ol>
-            <li>Drop in the PDF, DOCX or PNG without resaving it. Some apps change file metadata. For text, choose <code>dispatch.txt</code> under <strong>Content file</strong> and its <code>.sdpp</code> file under <strong>Detached signature</strong>.</li>
-            <li>Choose <strong>Verify selected file</strong>. The file stays in your browser. The verifier checks the signing key through DNS.</li>
-            <li>Look for <strong>sdpp.net</strong> and <strong>Verified (DNSSEC)</strong>. Try the edited text with the original signature instead: the result should be <strong>Invalid</strong>.</li>
+            <li>Download a file and don't resave it. For the text file, choose <code>example.txt</code> under <strong>Content file</strong> and <code>example.txt.sdpp</code> under <strong>Detached signature</strong>.</li>
+            <li>Choose <strong>Verify selected file</strong>. The file stays in your browser.</li>
+            <li>Look for <strong>verysimpleprovenance.org</strong> and the result shown in the table. Change one character in a copy of <code>example.txt</code> and check it with the original signature: the result is <strong>Invalid</strong>.</li>
           </ol>
           <details>
             <summary>Use the command line</summary>
             <p>With the <a href="https://sdpp.net/downloads.html#cli">SDPP CLI</a>, run this in your downloads folder:</p>
-            <pre>sdpp verify sample.pdf --expected-domain sdpp.net</pre>
-            <p>The signing key is <code>pq1</code> (ML-DSA-87). Each sample includes an RFC 3161 timestamp.</p>
+            <pre>sdpp verify example.pdf --expected-domain verysimpleprovenance.org</pre>
+            <p>The key is <code>key1</code> (ML-DSA-87). Each file has an RFC 3161 timestamp.</p>
           </details>
         </div>
       </div>
+    </section>
+
+    <section class="wrap record" aria-labelledby="record-title">
+      <h2 id="record-title">Where the key is published</h2>
+      <dl>
+        <dt>DNS TXT record</dt><dd><code>key1._sdpp.verysimpleprovenance.org</code></dd>
+        <dt>Website copy</dt><dd><a href="./.well-known/sdpp/key1.txt"><code>/.well-known/sdpp/key1.txt</code></a></dd>
+        <dt>Archived copy</dt><dd><a href="https://web.archive.org/web/20261224041655/https://verysimpleprovenance.org/.well-known/sdpp/key1.txt">Wayback Machine, 24 December 2026</a></dd>
+        <dt>Public key</dt><dd><a href="./.well-known/sdpp/key1.pub"><code>/.well-known/sdpp/key1.pub</code></a> (optional)</dd>
+      </dl>
     </section>
   </main>
   <footer class="wrap">
